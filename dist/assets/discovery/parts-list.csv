@@ -1,0 +1,13 @@
+Reference,Quantity,Part,Specification
+U1,1,Arduino Nano classic A000005,"5V ATmega328P; two 1x15 female sockets 2.54mm pitch, 15.24mm row spacing"
+MIC1,1,Adafruit MAX4466 product 1063,External analog microphone module; wire OUT/GND/VCC to J1 labels
+R1 R2 R3,3,680 ohm,"Axial 1/4W 5%, 7.62mm pitch"
+R4,1,100 ohm,"Axial 1/4W 5%, 7.62mm pitch"
+D1 D2 D3,3,Green / yellow / red LED,"5mm diffused, 2.54mm lead pitch; cathode pad 1"
+J1,1,1x3 pin header,2.54mm pitch; OUT GND 3V3
+C1,1,100nF ceramic,"2.54mm pitch, >=10V"
+C2,1,10uF electrolytic,"2.50mm pitch, >=10V; positive pad1"
+SW1,1,6x6mm tactile pushbutton,"4 leads: 6.5mm across, 4.5mm along; each same-side pair internally common"
+H1 H2 H3 H4,4,M3 mounting hardware,3.2mm unplated holes
+USB,1,USB cable for chosen Nano,Use USB as sole power input
+HN1 HN2,2,1x15 female socket,2.54mm pitch; Nano rows 15.24mm apart

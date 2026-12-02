@@ -1,0 +1,40 @@
+
+#discovery-project { scroll-margin-top: 2rem; }
+#discovery-project .discovery-content { margin-top: 1.5rem; font-size: 1rem; line-height: 1.8; color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; }
+#discovery-project section { margin-top: 2.5rem; }
+#discovery-project section:first-child { margin-top: 0; }
+#discovery-project h3 { margin-bottom: .8rem; color: hsl(var(--foreground)); font-size: 1.06rem; font-weight: 500; line-height: 1.5; }
+#discovery-project h4 { margin-bottom: .45rem; color: hsl(var(--foreground)); font-size: 1rem; font-weight: 500; line-height: 1.6; }
+#discovery-project p + p { margin-top: 1rem; }
+#discovery-project ul, #discovery-project ol { padding-left: 1.3rem; margin: 1rem 0; }
+#discovery-project ul { list-style: disc; }
+#discovery-project ol { list-style: decimal; }
+#discovery-project li + li { margin-top: .7rem; }
+#discovery-project .discovery-steps > li { padding-left: .2rem; margin-top: 1.5rem; }
+#discovery-project .discovery-steps > li::marker { color: hsl(var(--primary)); }
+#discovery-project .discovery-gallery { max-width: none; margin: 1.4rem 0; }
+#discovery-project .discovery-gallery:has(> figure:only-child) { grid-template-columns: minmax(0,1fr); }
+#discovery-project figure { margin: 0; }
+#discovery-project figcaption { font-size: .875rem; line-height: 1.6; color: hsl(var(--foreground)); margin-bottom: .5rem; }
+#discovery-project .plantopia-image-frame img { aspect-ratio: auto; object-fit: contain; background: #f6f5ef; }
+#discovery-project .discovery-caption { font-size: .875rem; line-height: 1.7; margin-top: .65rem; }
+#discovery-project .discovery-table-wrap { overflow-x: auto; margin: 1.4rem 0; border: 1px solid hsl(var(--border)); border-radius: .4rem; }
+#discovery-project table { border-collapse: collapse; width: 100%; font-size: .875rem; line-height: 1.65; min-width: 25rem; }
+#discovery-project caption { padding: .7rem .85rem; text-align: left; color: hsl(var(--foreground)); font-size: .875rem; }
+#discovery-project th, #discovery-project td { padding: .7rem .85rem; text-align: left; vertical-align: top; border-top: 1px solid hsl(var(--border)); }
+#discovery-project th { color: hsl(var(--foreground)); font-weight: 500; }
+#discovery-project a { color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: .22em; }
+#discovery-project a:hover { color: hsl(var(--foreground)); }
+#discovery-project a:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: .2rem; }
+#discovery-project pre { white-space: pre-wrap; margin: 1.25rem 0; padding: 1rem; border: 1px solid hsl(var(--border)); border-radius: .4rem; font-size: .875rem; line-height: 1.8; color: hsl(var(--foreground)); }
+#discovery-project .discovery-links { font-size: .875rem; }
+@media (max-width: 520px) { #discovery-project .discovery-gallery { grid-template-columns: minmax(0,1fr); } }
+
+/* Reserve each image’s real proportions before lazy loading. */
+#discovery-project img[src="/assets/discovery/schematic-progress.png"] { aspect-ratio: 1600 / 1132; }
+#discovery-project img[src="/assets/discovery/schematic.png"] { aspect-ratio: 2400 / 1698; }
+#discovery-project img[src="/assets/discovery/nano-pinout.png"] { aspect-ratio: 528 / 526; }
+#discovery-project img[src="/assets/discovery/microphone-power.png"] { aspect-ratio: 816 / 305; }
+#discovery-project img[src="/assets/discovery/routing-before.png"] { aspect-ratio: 1600 / 1132; }
+#discovery-project img[src="/assets/discovery/routing-after.png"] { aspect-ratio: 1400 / 990; }
+#discovery-project img[src="/assets/discovery/easyeda-validation.jpg"] { aspect-ratio: 1512 / 700; }
