@@ -1,0 +1,42 @@
+@font-face{font-family:PortfolioMono;src:local("Menlo"),local("Consolas");font-display:swap}
+:root{--background:250 20% 5%;--foreground:270 15% 90%;--muted-foreground:270 12% 65%;--primary:270 90% 65%;--border:270 18% 18%}
+body{font-family:PortfolioMono,"Liberation Mono",monospace!important;font-size:14px;line-height:1.85;color:#e9e3ef;background:radial-gradient(ellipse at 72% 70%,#21112d55,transparent 65%),#0d0b10;min-height:100svh}
+body>.fixed.inset-0{display:none}
+body>div:has(>main){clip-path:none!important;opacity:1!important}
+body>header{border:0;padding:76px 80px 0;max-width:1152px}
+body>header>div{max-width:none;margin:0;padding:0 0 21px;border-bottom:1px solid #a573d41b;gap:24px;align-items:center}
+body>header a{font-size:14px;font-weight:400}
+body>header a:first-child{white-space:nowrap}
+body>header .portfolio-nav{gap:24px}
+body>header .portfolio-nav a{color:#9988a7}
+main{min-height:0!important;max-width:1152px;padding:53px 80px 0}
+main>div,main>article{max-width:none;margin:0;padding:0}
+main h1{font-size:14px!important;font-weight:400!important;letter-spacing:.09em;text-transform:uppercase;color:#aa7cc4;margin-bottom:35px!important}
+main h2{font-size:14px!important;font-weight:500!important}
+main p,main time,main span,main li{font-size:14px}
+main p{line-height:1.85}
+main a,body>header a,footer a{color:inherit;text-decoration:none;border-bottom:1px dotted #9b7ca8;transition:color .2s,border-color .2s}
+main a:hover,body>header a:hover,footer a:hover{color:#c893fa;border-bottom-color:#c893fa}
+main a:focus-visible,body>header a:focus-visible,footer a:focus-visible{outline:2px solid #bd83ee;outline-offset:5px}
+.nav-link:after{display:none}
+main :is(.group.block,.portfolio-entry){border-left:0!important;padding-left:0;margin-left:0;transform:none!important}
+main ul.space-y-8>li+li{margin-top:30px}
+main ul.space-y-8>li{padding-bottom:27px;border-bottom:1px solid #a573d41b}
+main ul.space-y-8>li>a{border-bottom:0}
+main ul.space-y-8>li>a>p,main summary>p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#a396ae;margin-top:6px}
+main ul.space-y-8>li>a>time,main summary>span.text-muted-foreground{font-size:11px;letter-spacing:.02em;color:#897494}
+main summary>span:first-child,main ul.space-y-8>li>a>span:first-child{font-weight:400;color:#e9e3ef}
+main .portfolio-arrow{font-size:12px;color:#aa7cc4}
+main>div>div.space-y-8,main>article>div.space-y-8{max-width:78ch}
+main a[href$=".pdf"].rounded-full{padding:0;border-radius:0;background:transparent;color:#c893fa;box-shadow:none;font-size:14px}
+body>footer{border:0;max-width:1152px;margin:65px 0 0;padding:0 80px 45px}
+body>footer>div{max-width:none;padding:0;margin:0;text-align:left;font-size:11px;color:#897494}
+#discovery-project .discovery-content{font-size:14px}
+#discovery-project :is(h3,h4){font-size:14px}
+#discovery-project :is(figcaption,.discovery-caption,.discovery-links,table,pre){font-size:12px}
+@media(max-width:750px){body>header{padding:45px 28px 0}body>header>div{align-items:flex-start;flex-direction:column;gap:15px}body>header .portfolio-nav{justify-content:flex-start;gap:22px}main{padding:40px 28px 0}main h1{margin-bottom:28px!important}body>footer{padding:0 28px 35px;margin-top:50px}main ul.space-y-8>li>a>p,main summary>p{font-size:12px}}
+/* Override the exported page utilities so every route shares the home gutter. */
+body>header>div{max-width:none!important;margin:0!important;padding:0 0 21px!important}
+main>div,main>article{max-width:none!important;margin:0!important;padding:0!important}
+body>footer>div{max-width:none!important;margin:0!important;padding:0!important}
+.fixed.pointer-events-none{display:none!important}
