@@ -1,0 +1,24 @@
+@font-face{font-family:PortfolioMono;src:local("Menlo"),local("Consolas");font-display:swap}
+:root{color-scheme:dark;--background:250 20% 5%;--foreground:270 15% 90%;--primary:270 90% 65%}
+*{box-sizing:border-box}
+html{min-height:100%;background:#0d0b10}
+body{margin:0;color:#e9e3ef;background:radial-gradient(ellipse at 72% 70%,#21112d55,transparent 65%),#0d0b10;font-family:PortfolioMono,"Liberation Mono",monospace;font-size:14px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.home-board{width:min(100%,1152px);padding:76px 80px 52px;min-height:100svh}
+.home-top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:21px;border-bottom:1px solid #a573d41b}
+h1,h2,p{margin:0;font:inherit}
+h1{font-size:14px;font-weight:400;white-space:nowrap}
+.home-nav{display:flex;gap:24px;flex-wrap:wrap;justify-content:flex-end}
+a,.home-contact{color:inherit;text-decoration:none;border-bottom:1px dotted #9b7ca8;transition:color .2s,border-color .2s}
+a:hover,.home-contact:hover{color:#c893fa;border-color:#c893fa}
+a:focus-visible,button:focus-visible{outline:2px solid #bd83ee;outline-offset:5px}
+.home-nav a{color:#9988a7}
+.home-nav a:hover{color:#d1a4fc}
+.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px;padding-top:53px}
+.home-section h2{text-transform:uppercase;color:#aa7cc4;font-size:11px;letter-spacing:.09em;margin-bottom:26px}
+.home-section p+p{margin-top:16px}
+.home-section a::after{content:" ↗";color:#a47ab8;font-size:.85em}
+.home-foot{margin-top:82px;color:#897494;font-size:11px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.home-contact{border-top:0;border-right:0;border-left:0;background:none;font:inherit;padding:0;color:#ac90ba;cursor:pointer}
+.home-editor{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:#a15bdb;box-shadow:0 0 13px #a35edb66;vertical-align:middle}
+.home-foot .home-editor{margin-right:7px}
+@media(max-width:750px){.home-board{padding:45px 28px}.home-top{align-items:flex-start;flex-direction:column;gap:15px}.home-nav{justify-content:flex-start;gap:22px}.home-grid{grid-template-columns:1fr;gap:38px;padding-top:40px;max-width:480px}.home-section h2{margin-bottom:16px}.home-foot{margin-top:52px}}

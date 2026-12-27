@@ -336,7 +336,7 @@
       scheduled = true;
       requestAnimationFrame(() => {
         scheduled = false;
-        const greenDot = document.querySelector('main .crt-flicker > div:first-child > span:nth-child(3)');
+        const greenDot = document.querySelector('.home-editor, main .crt-flicker > div:first-child > span:nth-child(3)');
         if (greenDot && trigger.parentElement !== greenDot) greenDot.append(trigger);
         if (!dialog.isConnected) document.body.append(dialog);
         applyEdits();
