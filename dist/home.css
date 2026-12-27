@@ -22,3 +22,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #bd83ee;outline-offset:5p
 .home-editor{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:#a15bdb;box-shadow:0 0 13px #a35edb66;vertical-align:middle}
 .home-foot .home-editor{margin-right:7px}
 @media(max-width:750px){.home-board{padding:45px 28px}.home-top{align-items:flex-start;flex-direction:column;gap:15px}.home-nav{justify-content:flex-start;gap:22px}.home-grid{grid-template-columns:1fr;gap:38px;padding-top:40px;max-width:480px}.home-section h2{margin-bottom:16px}.home-foot{margin-top:52px}}
+.home-scramble{position:relative}
+.home-scramble-original{opacity:0}
+.home-scramble-letters{position:absolute;inset:0;pointer-events:none;overflow-wrap:normal}

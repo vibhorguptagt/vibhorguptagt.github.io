@@ -357,5 +357,8 @@
     queueApply();
   }
 
-  window.addEventListener('load', () => setTimeout(mountEditor, 450), { once: true });
+  window.addEventListener('load', async () => {
+    await window.homeRevealDone;
+    setTimeout(mountEditor, 450);
+  }, { once: true });
 })();
