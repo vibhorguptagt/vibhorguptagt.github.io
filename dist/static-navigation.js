@@ -20,12 +20,12 @@ window.fetch = async (input, options) => {
 };
 
 
-// Home uses its own presentation layout, so enter it through a document navigation.
+// These pages use independent layouts and enter through document navigation.
 document.addEventListener('click', (event) => {
-  const link = event.target.closest('a[href="/"]');
+  const link = event.target.closest('a[href="/"], a[href="/about"], a[href="/about/"]');
   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
       event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   event.stopImmediatePropagation();
-  location.assign('/');
+  location.assign(link.getAttribute('href'));
 }, true);
