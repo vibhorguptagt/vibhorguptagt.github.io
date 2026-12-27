@@ -1,0 +1,3 @@
+.home-scramble{position:relative}
+.home-scramble-original{opacity:0}
+.home-scramble-letters{position:absolute;inset:0;pointer-events:none;overflow-wrap:normal}

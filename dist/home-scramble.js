@@ -1,4 +1,6 @@
 // Match the reference's character range and reveal cadence.
+const activeScrambles = new Map();
+
 function scrambleText(roots) {
   return new Promise((resolve) => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -31,6 +33,9 @@ function scrambleText(roots) {
   function finish() {
     if (finished) return;
     finished = true;
+    for (const root of roots) {
+      if (activeScrambles.get(root) === finish) activeScrambles.delete(root);
+    }
     clearTimeout(fallback);
     cancelAnimationFrame(frame);
     window.removeEventListener('pagehide', finish);
@@ -92,6 +97,7 @@ function scrambleText(roots) {
     cancelAnimationFrame(frame);
     finish();
   }, 2700);
+  for (const root of roots) activeScrambles.set(root, finish);
   window.addEventListener('pagehide', finish, { once: true });
   });
 }
@@ -101,14 +107,18 @@ window.homeRevealDone = scrambleText(
 );
 
 window.homeRevealDone.then(() => {
-  const active = new WeakSet();
-  for (const link of document.querySelectorAll('.home-board a')) {
-    const replay = () => {
-      if (active.has(link)) return;
-      active.add(link);
-      scrambleText([link]).finally(() => active.delete(link));
-    };
-    link.addEventListener('pointerenter', replay);
-    link.addEventListener('focus', replay);
+  function replay(event) {
+    const link = event.target.closest('a');
+    if (!link || link.closest('dialog') || !link.closest('header, main, footer')) return;
+    if (event.relatedTarget instanceof Node && link.contains(event.relatedTarget)) return;
+    if (activeScrambles.has(link)) return;
+    scrambleText([link]);
   }
+  document.addEventListener('pointerover', replay);
+  document.addEventListener('focusin', replay);
 });
+
+// Restore React-owned text nodes before navigation or editor interaction.
+document.addEventListener('click', () => {
+  for (const finish of new Set(activeScrambles.values())) finish();
+}, true);
