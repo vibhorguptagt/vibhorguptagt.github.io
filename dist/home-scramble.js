@@ -1,11 +1,11 @@
 // Match the reference's character range and reveal cadence.
-window.homeRevealDone = new Promise((resolve) => {
+function scrambleText(roots) {
+  return new Promise((resolve) => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     resolve();
     return;
   }
 
-  const roots = [...document.querySelectorAll('.home-nav a, .home-section p')];
   const runs = [];
   const random = (low, high) => Math.floor(Math.random() * (high - low + 1)) + low;
   for (const root of roots) {
@@ -27,13 +27,24 @@ window.homeRevealDone = new Promise((resolve) => {
     }
   }
 
+  let finished = false;
   function finish() {
+    if (finished) return;
+    finished = true;
+    clearTimeout(fallback);
+    cancelAnimationFrame(frame);
+    window.removeEventListener('pagehide', finish);
     for (const run of runs) {
       if (run.shell.isConnected) run.shell.replaceWith(run.node);
     }
     resolve();
   }
 
+  if (!runs.length) {
+    resolve();
+    return;
+  }
+  let fallback;
   const start = performance.now();
   let last = 0;
   let frame;
@@ -77,13 +88,27 @@ window.homeRevealDone = new Promise((resolve) => {
   }
   frame = requestAnimationFrame(tick);
   // Complete even if a background browser pauses animation frames.
-  const fallback = setTimeout(() => {
+  fallback = setTimeout(() => {
     cancelAnimationFrame(frame);
     finish();
   }, 2700);
-  window.addEventListener('pagehide', () => {
-    clearTimeout(fallback);
-    cancelAnimationFrame(frame);
-    finish();
-  }, { once: true });
+  window.addEventListener('pagehide', finish, { once: true });
+  });
+}
+
+window.homeRevealDone = scrambleText(
+  [...document.querySelectorAll('.home-nav a, .home-section p')]
+);
+
+window.homeRevealDone.then(() => {
+  const active = new WeakSet();
+  for (const link of document.querySelectorAll('.home-board a')) {
+    const replay = () => {
+      if (active.has(link)) return;
+      active.add(link);
+      scrambleText([link]).finally(() => active.delete(link));
+    };
+    link.addEventListener('pointerenter', replay);
+    link.addEventListener('focus', replay);
+  }
 });
