@@ -1,3 +1,5 @@
-.home-scramble{position:relative}
+.home-scramble{font:inherit}
+.home-scramble-word{display:inline-block;white-space:nowrap;font:inherit}
+.home-scramble-cell{position:relative;display:inline-block;vertical-align:baseline;font:inherit}
 .home-scramble-original{opacity:0}
-.home-scramble-letters{position:absolute;inset:0;pointer-events:none;overflow-wrap:normal}
+.home-scramble-letters{position:absolute;inset:0;overflow:hidden;white-space:pre;pointer-events:none;text-align:center}

@@ -12,20 +12,41 @@ function scrambleText(roots) {
   const random = (low, high) => Math.floor(Math.random() * (high - low + 1)) + low;
   for (const root of roots) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      if (!node.data.trim()) continue;
+      if (node.data.trim()) nodes.push(node);
+    }
+    for (const node of nodes) {
       const original = node.data;
       const shell = document.createElement('span');
       shell.className = 'home-scramble';
-      const reserved = document.createElement('span');
-      reserved.className = 'home-scramble-original';
-      reserved.textContent = original;
-      const animated = document.createElement('span');
-      animated.className = 'home-scramble-letters';
-      animated.setAttribute('aria-hidden', 'true');
-      shell.append(reserved, animated);
+      const letters = [];
+      let index = 0;
+      for (const word of original.split(/(\s+)/)) {
+        if (/^\s*$/.test(word)) {
+          shell.append(document.createTextNode(word));
+          index += word.length;
+          continue;
+        }
+        const group = document.createElement('span');
+        group.className = 'home-scramble-word';
+        for (const character of word) {
+          const cell = document.createElement('span');
+          cell.className = 'home-scramble-cell';
+          const reserved = document.createElement('span');
+          reserved.className = 'home-scramble-original';
+          reserved.textContent = character;
+          const animated = document.createElement('span');
+          animated.className = 'home-scramble-letters';
+          animated.setAttribute('aria-hidden', 'true');
+          cell.append(reserved, animated);
+          group.append(cell);
+          letters[index++] = animated;
+        }
+        shell.append(group);
+      }
       node.replaceWith(shell);
-      runs.push({ node, shell, animated, original, cells: [], cursor: 0, done: false });
+      runs.push({ node, shell, letters, original, cells: [], cursor: 0, done: false });
     }
   }
 
@@ -80,7 +101,9 @@ function scrambleText(roots) {
             text += original[index];
           }
         }
-        run.animated.textContent = text;
+        for (let index = 0; index < run.letters.length; index += 1) {
+          if (run.letters[index]) run.letters[index].textContent = text[index] || '';
+        }
         run.done = text === original;
         if (run.done) run.shell.replaceWith(run.node);
       }
