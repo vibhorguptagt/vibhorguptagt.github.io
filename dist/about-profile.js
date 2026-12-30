@@ -1,12 +1,13 @@
 (() => {
   const sentences = [
     'I’m Vibhor Gupta, a Computer Engineering student at Georgia Tech.',
-    'I work on semiconductor devices, firmware, and embedded systems.',
-    'In the lab, I characterize ultraviolet avalanche photodiodes and analyze I–V sweeps in Python.',
-    'Previously, I built GUID tools and led a Firmware Interface Table decoder at American Megatrends.',
-    'I co-build Plantopia, a soil-sensing system that won the $10,000 STEMUp Grand Prize.',
-    'I’m also building Tegen, a tool for turning hardware designs into production test plans.',
-    'I build, test, and follow the evidence to understand what a system is doing.'
+    'I want to build startups that make a meaningful impact.',
+    'I like taking ownership, moving quickly, and figuring things out as I go.',
+    'I believe luck comes from showing up, trying harder, and staying ready.',
+    'When something fails, I learn from it and take another shot.',
+    'I prefer small teams that communicate clearly and take responsibility.',
+    'I want to keep getting better at building products people actually use.',
+    'My goal is to turn ideas into companies through steady execution.'
   ];
   const base = sentences.slice(0, 2).join(' ');
   const extra = sentences.slice(2).join(' ').split(' ');
